@@ -1,0 +1,111 @@
+# =====================================================================
+# Global gitignore — personal environment only.
+# Project-specific rules (deps, build, logs, stack config) stay in repo .gitignore.
+# Repo .gitignore wins: un-ignore there with `!pattern` if needed.
+# =====================================================================
+
+# --- macOS ---------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# --- Linux / Windows (cross-platform repos, VMs) -------------------------
+*~
+.directory
+.Trash-*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Editors / IDEs ------------------------------------------------------
+# JetBrains (RubyMine, PyCharm, WebStorm, DataGrip)
+.idea/
+*.iml
+*.ipr
+*.iws
+.pycharm_helpers/
+# VS Code / Cursor / Windsurf (repos can re-include .vscode/extensions.json)
+.vscode/
+*.code-workspace
+.history/
+.cursor/
+.windsurf/
+# Vim / Emacs / Sublime
+*.swp
+*.swo
+*.sw?
+.*.un~
+\#*\#
+.\#*
+*.sublime-project
+*.sublime-workspace
+# ctags
+tags
+TAGS
+.tags*
+
+# --- Notes / knowledge tools ---------------------------------------------
+.obsidian/
+
+# --- AI coding assistants & agent artifacts ------------------------------
+# Claude Code: only personal files — shared .claude/skills, commands etc. stay tracked
+**/.claude/settings.local.json
+.claude/.env
+**/CLAUDE.local.md
+# Agent scratch/state
+.playwright-mcp/
+.superpowers/
+.ai/
+.aider*
+.continue/
+.scratch/
+handoff.md
+# Git worktrees created inside the repo
+.worktrees/
+
+# --- Personal language/version-manager files -----------------------------
+# Ruby
+.ruby-gemset
+.rvmrc
+.rbenv-version
+.powder
+.byebug_history
+.irb_history
+.pry_history
+.rake_tasks
+Gemfile.local
+Gemfile.local.lock
+.solargraph.yml
+
+# --- Secrets safety net (also keep these in project .gitignore!) ----------
+# `*.local` also covers .env.local, .env.*.local, .envrc.local, settings.local, etc.
+.env
+*.local
+.direnv/
+*.p12
+*.pfx
+
+# --- Logs, dumps, backups, scratch ---------------------------------------
+*.bak
+*.orig
+*.rej
+*.tmp
+dump.rdb
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp_scripts/

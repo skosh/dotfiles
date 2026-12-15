@@ -1,0 +1,16 @@
+recentrepos:
+    - /Users/skosh/.config/nvim
+    - /Users/skosh/Projects/activeplatform/value_center/tenant_datahub
+    - /Users/skosh/Projects/activeplatform/core
+    - /Users/skosh/Projects/activeplatform/value_center/identity-service
+startuppopupversion: 5
+lastversion: 0.68.0
+customcommandshistory: []
+hidecommandlog: false
+updates:
+    lastcheck: 1797344792
+    latestversion: v0.68.0
+    skippedversion: ""
+    remindafter: 0
+sidepanelsizes: {}
+dontoffercommitgraph: []

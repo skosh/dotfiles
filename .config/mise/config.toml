@@ -1,0 +1,9 @@
+[tools]
+node = "26"
+python = "3.14.7"
+ruby = "4.0.10"
+rust = "stable"
+usage = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["ruby"]

@@ -1,0 +1,89 @@
+[user]
+	name = Alexander Koshelapov
+	useConfigOnly = true
+
+# Identity profiles: personal by default, work under activeplatform (later include wins)
+[include]
+	path = ~/.config/git/personal.gitconfig
+[includeIf "gitdir:~/Projects/work_directory/"]
+	path = ~/.config/git/work.gitconfig
+
+[core]
+	editor = nvim
+	pager = delta
+	fsmonitor = true
+	untrackedCache = true
+
+[init]
+	defaultBranch = main
+
+[pull]
+	ff = only
+
+[push]
+	autoSetupRemote = true
+	default = simple
+	followTags = true
+
+[fetch]
+	prune = true
+	pruneTags = true
+
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+
+[merge]
+	conflictStyle = zdiff3
+
+[rerere]
+	enabled = true
+	autoUpdate = true
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+	mnemonicPrefix = true
+	renames = true
+
+[commit]
+	verbose = true
+
+[branch]
+	sort = -committerdate
+
+[tag]
+	sort = version:refname
+
+[column]
+	ui = auto
+
+[help]
+	autocorrect = prompt
+
+[transfer]
+	fsckObjects = true
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	line-numbers = true
+	side-by-side = false
+
+[alias]
+	st = status -sb
+	co = checkout
+	sw = switch
+	lg = log --graph --pretty=format:'%C(yellow)%h%Creset %C(blue)%ad%Creset %s%C(red)%d%Creset %C(green)<%an>' --date=short
+	last = log -1 HEAD --stat
+	amend = commit --amend --no-edit
+	fixup = commit --fixup
+	undo = reset --soft HEAD~1
+	unstage = restore --staged
+	wip = !git add -A && git commit -m 'WIP' --no-verify
+	branches = branch -vv --sort=-committerdate
+	gone = !git branch -vv | awk '/: gone]/{print $1}'
+	pushf = push --force-with-lease --force-if-includes
