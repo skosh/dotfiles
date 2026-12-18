@@ -74,3 +74,6 @@ local function close_hidden_buffers()
 	end
 end
 map("n", "<leader>bd", close_hidden_buffers, { desc = "Close hidden buffers" })
+map("n", "<leader>uw", function()
+	vim.wo.wrap = not vim.wo.wrap
+end, { desc = "Toggle wrap" })

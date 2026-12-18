@@ -15,6 +15,7 @@ opt.number = true
 opt.relativenumber = true
 opt.cursorline = true
 opt.wrap = false
+opt.linebreak = true
 opt.scrolloff = 10
 opt.sidescrolloff = 8
 opt.signcolumn = "yes"

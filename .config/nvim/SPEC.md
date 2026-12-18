@@ -127,7 +127,7 @@ If the spec is ambiguous or contradicts the code, ask me instead of guessing.
 ### 1.3 Look of the buffer
 
 - **Hybrid** line numbers: `number` + `relativenumber`.
-- `cursorline` **on**. No wrap, `scrolloff` **10**, `sidescrolloff` **8**.
+- `cursorline` **on**. No wrap by default (`<leader>uw` toggles it; wrapped lines break between words), `scrolloff` **10**, `sidescrolloff` **8**.
 - `signcolumn` **always on**, so text doesn't jump when git or diagnostic marks appear.
 - `cmdheight` **0** and one global statusline (`laststatus` **3**). Maximizes vertical space.
 - **Rounded** borders on every float (`winborder`).
@@ -220,10 +220,12 @@ Neovim 0.12's experimental **ui2** handles messages. It's turned on at the end o
 | `<leader>o` / `<leader>O` | n | Open a line below / above without continuing a comment | |
 | `<leader>h` | n | Clears search highlight | |
 | `gl` | n | Shows the diagnostics of the current line in a float | |
+| `<leader>uw` | n | Toggles line wrap in the current window | Wrap is off by default (Step 1.3). |
 
 #### Check
 
 - `:verbose map ZR`, `:verbose map ss`, `:verbose vmap <leader>p` each show one mapping from `config/keymaps.lua`.
+- `:verbose nmap <leader>uw` shows one mapping from `config/keymaps.lua`. On a long line, `<leader>uw` wraps it; pressing it again turns wrap off.
 - `:verbose nmap <leader>p` and `:verbose nmap dw` show nothing.
 - `yiw` on a word, select another word, `<leader>p`, then select a third, `<leader>p` again: the same word is pasted both times.
 - `te`, `Tab`, `Shift-Tab` cycle tabs, `tx` closes one. `ss`, `sv`, `sh/sj/sk/sl` work.
