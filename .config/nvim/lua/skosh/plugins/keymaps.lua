@@ -121,6 +121,23 @@ local function stage_or_unstage_buffer()
 	end
 end
 
+local function toggle_diff_overlay()
+	-- mini.diff attaches only to listed files in a git repo, and errors in any other buffer.
+	if not MiniDiff.get_buf_data() then
+		local path = vim.uv.fs_realpath(vim.api.nvim_buf_get_name(0))
+		if vim.bo.buftype ~= "" or not path or vim.fn.isdirectory(path) == 1 then
+			vim.notify("Not a file", vim.log.levels.WARN)
+			return
+		end
+		if not vim.fs.root(path, ".git") then
+			vim.notify("Not in a git repository", vim.log.levels.WARN)
+			return
+		end
+		MiniDiff.enable(0)
+	end
+	MiniDiff.toggle_overlay(0)
+end
+
 local function goto_hunk(direction)
 	local diff_key = direction == "next" and "]c" or "[c"
 	return function()
@@ -282,9 +299,7 @@ return {
 		keys = {
 			{
 				"<leader>gd",
-				function()
-					MiniDiff.toggle_overlay(0)
-				end,
+				toggle_diff_overlay,
 				desc = "Toggle diff overlay",
 			},
 			{ "]c", goto_hunk("next"), desc = "Next hunk" },

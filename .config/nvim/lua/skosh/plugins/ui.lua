@@ -3,7 +3,7 @@ return {
 		"catppuccin/nvim",
 		name = "catppuccin",
 		lazy = false,
-		priority = 1000,
+		priority = 1100,
 		opts = {
 			flavour = "macchiato",
 			transparent_background = true,
@@ -24,7 +24,7 @@ return {
 	{
 		"folke/snacks.nvim",
 		lazy = false,
-		priority = 900,
+		priority = 1000,
 		opts = {
 			notifier = { enabled = true },
 			indent = { enabled = true },

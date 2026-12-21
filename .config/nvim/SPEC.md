@@ -88,6 +88,7 @@ If the spec is ambiguous or contradicts the code, ask me instead of guessing.
     - `lazy.lua`: bootstraps lazy.nvim and imports every file in `skosh/plugins/`.
       - Update checker **off**. Plugins update only when I run `:Lazy update`, and I review the lockfile diff.
       - Change detection notifications **off**.
+      - Luarocks support **off**. No plugin needs it.
     - `plugins/`
       - One file per plugin group (e.g. `ui.lua`, `lsp.lua`, `git.lua`), each returning lazy.nvim specs.
       - Group files hold **no keymaps**.
@@ -108,6 +109,7 @@ If the spec is ambiguous or contradicts the code, ask me instead of guessing.
 
 - Leader and local leader are **Space**. Both are set before lazy.nvim loads.
 - Mouse is **off**. Keyboard only.
+- Node, Perl, Python, and Ruby providers are **off**. No plugin uses them. Language servers and formatters don't need them.
 - Clipboard is `unnamedplus`, so yank and paste go through the system clipboard.
 - Indent is **2 spaces**:
   - `tabstop`, `shiftwidth`, `softtabstop` are all **2**
@@ -120,6 +122,7 @@ If the spec is ambiguous or contradicts the code, ask me instead of guessing.
 #### Check
 
 - `:set mouse?` → empty. Clicking does nothing.
+- `:checkhealth vim.provider lazy` shows no warnings.
 - `yy` in Neovim, then `Cmd-V` in another app pastes the line.
 - `:verbose set ts? sw? sts? et?` → 2, 2, 2, expandtab (in a Lua or CSS file). In a `.py` file → 4, 4, 4, expandtab, set by Neovim's Python ftplugin.
 - In a `.css` file, `ciw` on `foo-bar` replaces the whole name. In a `.py` file, `ciw` on `a-b` replaces only `a`.
@@ -333,6 +336,7 @@ A custom tabline in `utils/tabline.lua`, no plugin.
 - **Words**: the word under the cursor is highlighted everywhere. `]]` / `[[` jump between occurrences.
   - Needs a language server, so it works after Step 5.1.
 - **Smooth scroll** is **off**. Scrolling should feel instant.
+- Loads right after the colorscheme, before every other plugin.
 
 #### Check
 

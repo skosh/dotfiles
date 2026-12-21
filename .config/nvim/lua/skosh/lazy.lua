@@ -25,5 +25,6 @@ require("lazy").setup({
 		{ import = "skosh.plugins" },
 	},
 	checker = { enabled = false },
+	rocks = { enabled = false },
 	change_detection = { notify = false },
 })
